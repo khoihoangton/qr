@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Thanh Toán VietinBank</title>
+    <style>
+        :root {
+            --primary: #004a99;
+            --secondary: #00a8e1;
+            --bg: #f0f4f8;
+        }
+
+        body {
+            font-family: 'Inter', system-ui, -apple-system, sans-serif;
+            background: var(--bg);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            margin: 0;
+        }
+
+        /* Thiết kế khung Container */
+        .card {
+            background: #ffffff;
+            padding: 2rem;
+            border-radius: 24px;
+            box-shadow: 0 20px 40px rgba(0, 74, 153, 0.1);
+            width: 100%;
+            max-width: 380px;
+            text-align: center;
+            border: 1px solid rgba(255, 255, 255, 0.8);
+        }
+
+        .bank-logo {
+            font-size: 1.5rem;
+            font-weight: 800;
+            color: var(--primary);
+            letter-spacing: -1px;
+            margin-bottom: 5px;
+        }
+
+        .account-number {
+            background: #f1f5f9;
+            padding: 8px 15px;
+            border-radius: 12px;
+            display: inline-block;
+            color: #475569;
+            font-weight: 600;
+            margin-bottom: 25px;
+        }
+
+        /* Ô nhập tiền */
+        .input-group {
+            margin-bottom: 20px;
+            text-align: left;
+        }
+
+        label {
+            font-size: 0.85rem;
+            font-weight: 600;
+            color: #64748b;
+            margin-left: 5px;
+        }
+
+        input {
+            width: 100%;
+            padding: 15px;
+            margin-top: 8px;
+            border: 2px solid #e2e8f0;
+            border-radius: 16px;
+            box-sizing: border-box;
+            font-size: 1.25rem;
+            font-weight: bold;
+            color: var(--primary);
+            transition: all 0.3s ease;
+            outline: none;
+        }
+
+        input:focus {
+            border-color: var(--secondary);
+            box-shadow: 0 0 0 4px rgba(0, 168, 225, 0.1);
+        }
+
+        /* Khu vực hiển thị QR */
+        .qr-section {
+            background: #fafafa;
+            padding: 20px;
+            border-radius: 20px;
+            margin-top: 10px;
+            position: relative;
+        }
+
+        #qr-image {
+            width: 100%;
+            height: auto;
+            border-radius: 12px;
+            display: block;
+        }
+
+        .status-badge {
+            display: inline-block;
+            margin-top: 15px;
+            font-size: 0.75rem;
+            padding: 5px 12px;
+            border-radius: 20px;
+            background: #e0f2fe;
+            color: #0369a1;
+            font-weight: 600;
+        }
+    </style>
+</head>
+<body>
+
+<div class="card">
+    <div class="bank-logo">VietinBank</div>
+    <div class="account-number">0765852461</div>
+
+    <div class="input-group">
+        <label>Số tiền thanh toán (VNĐ)</label>
+        <input type="text" id="amountInput" placeholder="0" oninput="formatAndGenerate()">
+    </div>
+
+    <div class="qr-section">
+        <img id="qr-image" src="https://img.vietqr.io/image/vietinbank-0765852461-compact.png" alt="QR Code">
+        <div class="status-badge" id="status">QR Gốc (Không số tiền)</div>
+    </div>
+</div>
+
+<script>
+    function formatAndGenerate() {
+        const input = document.getElementById('amountInput');
+        const img = document.getElementById('qr-image');
+        const status = document.getElementById('status');
+        
+        // 1. Xử lý định dạng dấu chấm khi nhập
+        let value = input.value.replace(/\D/g, ""); // Xóa hết ký tự không phải số
+        let formattedValue = value.replace(/\B(?=(\d{3})+(?!\d))/g, ".");
+        input.value = formattedValue;
+
+        // 2. Cập nhật QR
+        const bank = "vietinbank";
+        const account = "0765852461";
+        
+        if (value > 0) {
+            img.src = `https://img.vietqr.io/image/${bank}-${account}-compact.png?amount=${value}`;
+            status.innerText = "Đã nhập: " + formattedValue + " VNĐ";
+            status.style.background = "#dcfce7";
+            status.style.color = "#15803d";
+        } else {
+            img.src = `https://img.vietqr.io/image/${bank}-${account}-compact.png`;
+            status.innerText = "QR Gốc (Không số tiền)";
+            status.style.background = "#e0f2fe";
+            status.style.color = "#0369a1";
+        }
+    }
+</script>
+
+</body>
+</html>
